@@ -66,7 +66,7 @@ def scan_idor(base_url, token, start_id, max_id):
         print(f"  /{obj_id} -> {status} | {length}B | {preview[:80]}")
 
 if __name__ == "__main__":
-    if len(sys.argv) < 5:
+    if len(sys.argv) < 2:
         print(f"Usage: {sys.argv[0]} <base_url> --token TOKEN --id START --max MAX")
         print(f"Example: {sys.argv[0]} https://api.target.com/users/ --token eyJ... --id 1 --max 500")
         sys.exit(1)

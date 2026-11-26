@@ -9,6 +9,7 @@ import sys
 import json
 import subprocess
 import urllib.request
+import urllib.error
 import concurrent.futures
 
 def from_subfinder(domain):
@@ -23,7 +24,7 @@ def from_crtsh(domain):
     try:
         url = f"https://crt.sh/?q=%25.{domain}&output=json"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             data = json.loads(resp.read())
             return {entry["name_value"] for entry in data}
     except Exception:
@@ -33,7 +34,7 @@ def from_otx(domain):
     try:
         url = f"https://otx.alienvault.com/api/v1/indicators/domain/{domain}/passive_dns"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             data = json.loads(resp.read())
             return {entry["hostname"] for entry in data.get("passive_dns", [])}
     except Exception:
@@ -43,7 +44,7 @@ def from_wayback(domain):
     try:
         url = f"https://web.archive.org/cdx/search/cdx?url=*.{domain}/*&output=text&fl=original&collapse=urlkey"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             lines = resp.read().decode().strip().splitlines()
             subdomains = set()
             for line in lines:

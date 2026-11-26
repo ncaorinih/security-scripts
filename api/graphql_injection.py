@@ -7,6 +7,7 @@ Usage: python3 graphql_injection.py https://target.com/graphql --token TOKEN
 import sys
 import json
 import urllib.request
+import urllib.error
 import argparse
 
 def gql(url, query, token="", variables=None):
